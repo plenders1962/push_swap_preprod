@@ -6,7 +6,7 @@
 #    By: esiaudea <esiaudea@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/08 14:41:51 by esiaudea          #+#    #+#              #
-#    Updated: 2026/12/08 18:01:47 by esiaudea         ###   ########.fr        #
+#    Updated: 2026/12/10 19:33:52 by esiaudea         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,38 +18,59 @@ CFLAGS = -Wall -Wextra -Werror
 LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
 
+PRINTF_DIR = ft_printf
+PRINTF = $(PRINTF_DIR)/libftprintf.a
+
+WITH_LIBS = $(filter all,$(MAKECMDGOALS))
+
 SRCS = push_swap.c \
        parsing.c \
        stack.c \
-	   rotations1.c \
-	   rotations2.c \
-	   swaps.c \
-	   sort_simple.c
+       disorder.c \
+       sort_simple.c \
+       sort_medium.c \
+       sort_complex.c \
+       swap.c \
+       push.c \
+       rotate.c \
+       reverse_rotate.c \
+       put_operation.c
 
 OBJS = $(SRCS:.c=.o)
 
+ifeq ($(filter clean fclean re,$(MAKECMDGOALS)),)
 all: $(NAME)
+else
+all:
+endif
 
-$(LIBFT): FORCE
+$(NAME): $(OBJS) $(LIBFT) $(PRINTF)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(PRINTF) -o $(NAME)
+
+$(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
 
-$(NAME): $(OBJS) $(LIBFT)
-	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
+$(PRINTF):
+	$(MAKE) -C $(PRINTF_DIR)
 
-%.o: %.c push_swap.h $(LIBFT_DIR)/libft.h
+%.o: %.c push_swap.h $(LIBFT_DIR)/libft.h $(PRINTF_DIR)/ft_printf.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)
+ifneq ($(WITH_LIBS),)
 	$(MAKE) -C $(LIBFT_DIR) clean
+	$(MAKE) -C $(PRINTF_DIR) clean
+endif
 
-fclean: clean
-	rm -f $(NAME)
+fclean:
+	rm -f $(OBJS) $(NAME)
+ifneq ($(WITH_LIBS),)
 	$(MAKE) -C $(LIBFT_DIR) fclean
+	$(MAKE) -C $(PRINTF_DIR) fclean
+endif
 
 re: fclean
-	$(MAKE) all
+	$(MAKE) $(NAME)
 
-FORCE:
-
-.PHONY: all clean fclean re FORCE
+.PHONY: all clean fclean re
