@@ -1,4 +1,4 @@
-*This activity has been created as part of the 42 curriculum by <esiaudea>, <plenders>.*
+*This activity has been created as part of the 42 curriculum by esiaudea, plenders.*
 
 # push_swap
 
