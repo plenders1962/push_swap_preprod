@@ -12,36 +12,38 @@
 
 #include "push_swap.h"
 
-static void	rotate(int *stack, int top)
+static void	rotate(int *stack, int size)
 {
 	int	tmp;
+	int	i;
 
-	if (top < 1)
+	if (size < 2)
 		return ;
-	tmp = stack[top];
-	while (top > 0)
+	tmp = stack[0];
+	i = 0;
+	while (i < size - 1)
 	{
-		stack[top] = stack[top - 1];
-		top--;
+		stack[i] = stack[i + 1];
+		i++;
 	}
-	stack[0] = tmp;
+	stack[size - 1] = tmp;
 }
 
 void	ra(int *stack_a, int *top, int *operations)
 {
-	rotate(stack_a, top[0]);
+	rotate(stack_a, top[0] + 1);
 	put_operation(operations, 5);
 }
 
 void	rb(int *stack_b, int *top, int *operations)
 {
-	rotate(stack_b, top[1]);
+	rotate(stack_b, top[1] + 1);
 	put_operation(operations, 6);
 }
 
 void	rr(int *stack_a, int *stack_b, int *top, int *operations)
 {
-	rotate(stack_a, top[0]);
-	rotate(stack_b, top[1]);
+	rotate(stack_a, top[0] + 1);
+	rotate(stack_b, top[1] + 1);
 	put_operation(operations, 7);
 }

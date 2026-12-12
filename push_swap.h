@@ -31,11 +31,11 @@ double	disorder(int *tab, int count);
 int		complexity_type(double disorder, int *options);
 void	print_disorder(double disorder);
 
-void	sort_simple(int *stack_a, int *top, int *operations);
+void	sort_simple(int *stack, int *top, int *operations);
 
-void	sort_medium(int *stack_a, int *top, int *operations);
+void	sort_medium(int **stack, int *top, int *operations);
 
-void	sort_complex(int *stack_a, int *top, int *operations);
+void	sort_complex(int **stack, int *top, int *operations);
 
 void	sa(int *stack_a, int *top, int *operations);
 void	sb(int *stack_b, int *top, int *operations);
@@ -53,5 +53,17 @@ void	rrb(int *stack_b, int *top, int *operations);
 void	rrr(int *stack_a, int *stack_b, int *top, int *operations);
 
 void	put_operation(int *operations, int index);
+
+int		wrong_sort(int *stack, int size);
+void	printf_stacks(int *stack_a, int *stack_b, int *top);
+void	printf_stack(int *stack, int size);
+int 	indexmin(int *stack, int size);
+int		indexmax(int *stack, int size);
+void	ps_cpy(int *stack, int *tab, int size);
+int		normalize(int *stack, int size);
+int 	cost_to_top(int index, int size);
+int		target_in_a(int *stack_a, int size_a, int value);
+int		target_in_b(int *stack_b, int size_b, int value);
+int		combined_cost(int cost_a, int cost_b);
 
 #endif

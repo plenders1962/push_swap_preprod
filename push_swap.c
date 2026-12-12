@@ -58,15 +58,20 @@ static int	init_parsing(int argc, char **argv, int **stacks, int *options)
 static void	init_sort(int **stacks, int *top, int *options, int *operations)
 {
 	double	score;
+	//int k;
 
+	//k = top[0] + 1;
+	//normalize(stacks[0], k);
 	score = disorder(stacks[0], top[0] + 1);
+	printf_stack(stacks[0], top[0] + 1);
+	printf("disorder %f\n", score);
 	complexity_type(score, options);
 	if (options[0] == 1)
 		sort_simple(stacks[0], top, operations);
 	else if (options[0] == 2)
-		sort_medium(stacks[0], top, operations);
+		sort_medium(stacks, top, operations);
 	else if (options[0] == 3)
-		sort_complex(stacks[0], top, operations);
+		sort_complex(stacks, top, operations);
 }
 
 static void	print_stacks(int **stacks, int *top)

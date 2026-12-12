@@ -12,32 +12,32 @@
 
 #include "push_swap.h"
 
-static void	swap(int *stack, int top)
+static void	swap(int *stack, int size)
 {
 	int	tmp;
 
-	if (top < 1)
+	if (size <= 1)
 		return ;
-	tmp = stack[top];
-	stack[top] = stack[top - 1];
-	stack[top - 1] = tmp;
+	tmp = stack[0];
+	stack[0] = stack[1];
+	stack[1] = tmp;
 }
 
 void	sa(int *stack_a, int *top, int *operations)
 {
-	swap(stack_a, top[0]);
+	swap(stack_a, top[0] + 1);
 	put_operation(operations, 0);
 }
 
 void	sb(int *stack_b, int *top, int *operations)
 {
-	swap(stack_b, top[1]);
+	swap(stack_b, top[1] + 1);
 	put_operation(operations, 1);
 }
 
 void	ss(int *stack_a, int *stack_b, int *top, int *operations)
 {
-	swap(stack_a, top[0]);
-	swap(stack_b, top[1]);
+	swap(stack_a, top[0] + 1);
+	swap(stack_b, top[1] + 1);
 	put_operation(operations, 2);
 }

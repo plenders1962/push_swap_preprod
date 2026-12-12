@@ -31,7 +31,7 @@ double	disorder(int *tab, int count)
 		j = i + 1;
 		while (j < count)
 		{
-			if (tab[i] < tab[j])
+			if (tab[i] > tab[j])
 				mistakes++;
 			nbr_of_pairs++;
 			j++;

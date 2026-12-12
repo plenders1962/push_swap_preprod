@@ -12,9 +12,9 @@
 
 #include "push_swap.h"
 
-void	sort_complex(int *stack_a, int *top, int *operations)
+void	sort_complex(int **stack, int *top, int *operations)
 {
-	(void)stack_a;
+	(void)stack;
     (void)top;
     (void)operations;
     
